@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# local secrets and data
+.env
+.env.local
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# the assessment brief stays out of the repo
+*.pdf
+
+# design tooling state
+.taste-skill/
+design-system/
+.env.*
+!.env.example

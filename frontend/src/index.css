@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/*
+  Gatepass theme: "soot and lime".
+  Near-black ground like a dark venue, lime for the one thing you act on
+  (Book, Search, Confirm), coral only for warnings (few seats left, delete,
+  errors). Barlow Condensed for poster-style headings and numbers,
+  Geist for everything you read, Geist Mono for codes and labels.
+*/
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Geist", "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-night: #0f0f0f;
+  --color-surface: #181818;
+  --color-raised: #222222;
+  --color-line: #2c2c2c;
+  --color-line-strong: #474747;
+  --color-ink: #f4f4ef;
+  --color-ink-soft: #b9b9b1;
+  --color-ink-faint: #8f8f88;
+  --color-lime: #dafa9c;
+  --color-lime-strong: #c9f27c;
+  --color-lime-wash: #232b17;
+  --color-coral: #ff8466;
+  --color-coral-wash: #33201b;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-night);
+  }
+  button:not(:disabled),
+  a,
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-night);
+    padding: 0.6rem 0.85rem;
+    color: var(--color-ink);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field::placeholder {
+    color: var(--color-ink-faint);
+  }
+  .field:hover {
+    border-color: var(--color-line-strong);
+  }
+  .field:focus {
+    border-color: var(--color-lime);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-lime-wash);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-coral);
+  }
+
+  /* Buttons step up on hover and press in on click. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 150ms, color 150ms, border-color 150ms, transform 150ms var(--ease-out-soft);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-lime);
+    color: var(--color-night);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-lime-strong);
+  }
+  .btn-primary:disabled {
+    background: var(--color-raised);
+    color: var(--color-ink-faint);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .btn-ghost:disabled {
+    color: var(--color-ink-faint);
+    border-color: var(--color-line);
+  }
+  .btn-danger {
+    border: 1px solid var(--color-coral);
+    color: var(--color-coral);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-coral);
+    color: var(--color-night);
+  }
+
+  /* Links: the underline draws in from the left. */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease-out-soft), color 150ms;
+  }
+  .link:hover {
+    color: var(--color-lime);
+  }
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 220ms var(--ease-out-soft), color 150ms;
+  }
+  .link-draw:hover {
+    background-size: 100% 1px;
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Barcode strip used on confirmed tickets. */
+  .barcode {
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 4px,
+      currentColor 4px 5px,
+      transparent 5px 8px,
+      currentColor 8px 11px,
+      transparent 11px 13px
+    );
+  }
+}
+
+/* Hero entrance: runs once on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.enter {
+  animation: rise 620ms var(--ease-out-soft) both;
+}
+.enter-2 {
+  animation: rise 620ms var(--ease-out-soft) 120ms both;
+}
+.enter-3 {
+  animation: rise 620ms var(--ease-out-soft) 240ms both;
+}
+
+/* Booking confirmation: the ticket prints out of the dialog. */
+@keyframes print {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-2deg);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.animate-print {
+  animation: print 520ms var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .enter-2,
+  .enter-3,
+  .animate-print {
+    animation: none;
+  }
+  .btn,
+  .link,
+  .link-draw {
+    transition: none;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(3px);
+}
