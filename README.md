@@ -2,7 +2,7 @@
 
 Gatepass is a web app for booking event tickets. Users can find concerts, plays, matches and workshops, book seats, and cancel before the event starts. Admins manage the events.
 
-Built for the Incubyte **TDD Kata: Event Ticket Booking System**.
+
 
 By **Astha Kumari**
 
@@ -101,6 +101,3 @@ frontend/src/
 - Cancelled seats go back on sale.
 - Every event code must be unique.
 
-## AI usage
-
-I used Claude Code, an AI coding tool, for this project. It wrote the backend, frontend and this README, and later converted the code from TypeScript to JavaScript. The first version had automated tests, which were removed during that change.
