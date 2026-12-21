@@ -6,7 +6,7 @@
   "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --watch-preserve-output --disable-warning=ExperimentalWarning src/server.js",
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "seed": "node --disable-warning=ExperimentalWarning src/seed.js"
   },
