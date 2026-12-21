@@ -1,18 +1,14 @@
 {
   "name": "gatepass-api",
   "version": "1.0.0",
-  "description": "REST API for Gatepass, an event ticket booking system (Express + TypeScript + SQLite via node:sqlite).",
+  "description": "REST API for Gatepass, an event ticket booking system (Express + SQLite via node:sqlite).",
+  "author": "Astha Kumari",
   "type": "module",
-  "main": "dist/server.js",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "tsx watch --disable-warning=ExperimentalWarning src/server.ts",
-    "build": "tsc -p tsconfig.build.json",
-    "start": "node --disable-warning=ExperimentalWarning dist/server.js",
-    "seed": "tsx --disable-warning=ExperimentalWarning src/seed.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js"
   },
   "engines": {
     "node": ">=22.13"
@@ -24,17 +20,5 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.12",
-    "@types/supertest": "^7.2.1",
-    "@vitest/coverage-v8": "^5.1.2",
-    "supertest": "^7.3.2",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
   }
 }
